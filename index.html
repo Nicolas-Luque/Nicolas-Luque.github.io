@@ -34,7 +34,7 @@ canvas{display:block;width:100%}
 @keyframes drift{to{transform:translateX(120px)}}
 .motion{display:block;margin:10px auto 18px;font:10px Arial;letter-spacing:.15em;text-transform:uppercase;border:0;background:transparent;color:#655b44;padding:10px;cursor:pointer}
 .paused .sky *{animation-play-state:paused}
-@media(prefers-reduced-motion:reduce){.sky *{animation:none}.motion{display:none}}
+@media(prefers-reduced-motion:reduce){.hero:not(.playing) .sky *{animation-play-state:paused}}
 section{padding:65px 4%;border-top:1px solid var(--line);display:grid;grid-template-columns:37% 1fr;gap:3%}
 h2{font-size:clamp(36px,4.2vw,66px);letter-spacing:-.05em;line-height:1.1;margin-top:12px}
 section p{max-width:620px;font-size:clamp(21px,2vw,30px);line-height:1.45}
@@ -89,10 +89,16 @@ summary{font-size:24px}
 <footer><span>&copy; Nicolas Luque</span><a href="#top">Back to top &uarr;</a></footer>
 <script>
 const motion=document.querySelector('.motion');
-motion.onclick=()=>{
- const paused=document.querySelector('.hero').classList.toggle('paused');
- motion.textContent=paused?'Resume motion':'Pause motion';
-};
+const hero=document.querySelector('.hero');
+const preference=matchMedia('(prefers-reduced-motion: reduce)');
+function setMotion(on){
+ hero.classList.toggle('paused',!on);
+ hero.classList.toggle('playing',on);
+ motion.textContent=on?'Pause motion':'Play motion';
+}
+setMotion(!preference.matches);
+preference.onchange=()=>setMotion(!preference.matches);
+motion.onclick=()=>setMotion(hero.classList.contains('paused'));
 // Original pen drawing in a 1440 by 380 coordinate system.
 const c=document.querySelector('canvas').getContext('2d');
 c.scale(2,2);
