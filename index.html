@@ -71,9 +71,20 @@ figure.enter,.preview.enter{animation:unveil 1.05s cubic-bezier(.2,.72,.2,1) bac
 @media(max-width:650px){header{height:122px}header.solid{height:94px}nav a{font-size:clamp(14px,4vw,18px)}}
 @media(max-height:500px){header,header.solid{height:80px}}
 @media(prefers-reduced-motion:reduce){.title h1,.title small,.enter,figure.enter,.preview.enter{animation:none}}
+#contact{display:grid;grid-template-columns:36% 1fr;min-height:calc(100svh - 194px);align-content:center}
+#contact>small{font-size:clamp(36px,5vw,70px)}
+.contact-link{display:inline-flex;align-items:center;gap:24px;padding:14px 0;margin-top:22px;border-bottom:1px solid #ffdd9c80;font:16px Arial;color:#ffebc6}
+.contact-link span{transition:transform .35s}
+.contact-link:hover span{transform:translate(3px,-3px)}
+@media(max-width:650px){
+ #contact{display:block;padding-block:16svh}
+ header{padding-inline:3%}
+ nav{gap:clamp(9px,3.4vw,22px)}
+ nav a{font-size:clamp(13px,3.65vw,17px)}
+}
 </style>
 <header><a class="brand" href="#home" aria-label="Nicolas Luque">NL</a>
-<nav aria-label="Main"><a href="#home">Home</a><a href="#work">Project</a><a href="#photo">Photo</a><a href="#about">Resume</a></nav></header>
+<nav aria-label="Main"><a href="#home">Home</a><a href="#work">Project</a><a href="#photo">Photo</a><a href="#about">Resume</a><a href="#contact">Contact</a></nav></header>
 <div id="curtain" aria-hidden="true"></div>
 <main>
 <div class="hero" id="home">
@@ -93,7 +104,11 @@ figure.enter,.preview.enter{animation:unveil 1.05s cubic-bezier(.2,.72,.2,1) bac
 <div><p>I&rsquo;m Nicolas. I build small worlds in the browser, from a villa drawn in ink to a valley filled with mist. I like to see how <i>a little movement</i> can change the way a place feels.</p>
 <dl><dt>Focus</dt><dd>Interactive illustration, generative landscapes and motion</dd>
 <dt>Tools</dt><dd>HTML, CSS, JavaScript and Canvas</dd></dl>
-<a href="https://github.com/Nicolas-Luque">GitHub ↗</a></div></section>
+</div></section>
+<section id="contact"><small>Contact</small>
+<div><p>Let’s get in <i>touch.</i></p>
+<a class="contact-link" href="https://github.com/Nicolas-Luque">GitHub · Nicolas-Luque <span aria-hidden="true">↗</span></a>
+</div></section>
 </div></main><footer><span>&copy; Nicolas Luque 2026</span><a href="#home">Back to top &uarr;</a></footer>
 <script>
 const $=s=>document.querySelector(s), view=$('canvas'),ctx=view.getContext('2d');
@@ -182,7 +197,7 @@ const reveals=new IntersectionObserver(entries=>{
    }
  }
 },{rootMargin:'0px 0px -3% 0px'});
-document.querySelectorAll('section>small,.preview,article>div,article+article,figure,#about>div').forEach(el=>reveals.observe(el));
+document.querySelectorAll('section>small,.preview,article>div,article+article,figure,#about>div,#contact>div').forEach(el=>reveals.observe(el));
 
 // Ease wheel steps using the native document scroll position.
 let glide=0,goal=0,mode='';
