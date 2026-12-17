@@ -21,6 +21,9 @@ nav a[aria-current],nav a:hover{color:white;border-color:currentColor}
 .forest{object-fit:cover;object-position:55% center}
 @media(max-aspect-ratio:3/4){.forest{object-position:68% center}.title{margin-bottom:20vh}}
 .forest,canvas,.veil{position:absolute;width:100%;height:100%;inset:0}
+.mist,.haze{position:absolute;inset:-15%;pointer-events:none;background-repeat:no-repeat;filter:blur(14px)}
+.mist{background-image:radial-gradient(ellipse 32% 14% at 38% 36%,#d1e8fa38,transparent)}
+.haze{background-image:radial-gradient(ellipse 36% 12% at 56% 68%,#bedced2e,transparent)}
 .veil{background:linear-gradient(#08171e42,#07151c65 48%,#07151c26 69%,#0b1419),radial-gradient(ellipse,#09172233,transparent 58%,#06121880)}
 .title{position:relative;text-align:center;text-shadow:0 3px 35px #06162088}
 h1{font-size:clamp(46px,9vw,162px);letter-spacing:-.055em;line-height:1.13}
@@ -49,6 +52,7 @@ footer{padding:34px 0;color:#b5c8cf;gap:20px;flex-wrap:wrap}
 <main>
 <div class="hero" id="home">
 <img class="forest" src="cedars.png" alt="" fetchpriority="high">
+<div class="mist"></div><div class="haze"></div>
 <canvas aria-hidden="true"></canvas><div class="veil"></div>
 <div class="title"><h1>Nicolas <i>Luque</i></h1><small>Creative coding</small></div>
 <div class="meta"><a href="#work">Selected projects &nbsp; ↓</a><button id="motion">Play motion</button></div>
@@ -65,8 +69,7 @@ footer{padding:34px 0;color:#b5c8cf;gap:20px;flex-wrap:wrap}
 </main><footer><span>&copy; Nicolas Luque 2026</span><a href="#home">Back to top &uarr;</a></footer>
 <script>
 const $=s=>document.querySelector(s), view=$('canvas'),ctx=view.getContext('2d');
-const reduce=matchMedia('(prefers-reduced-motion: reduce)');
-const forest=$('.forest');
+const forest=$('.forest'),mist=$('.mist'),haze=$('.haze');
 const portrait=matchMedia('(max-aspect-ratio:3/4)');
 const motes=Array.from({length:58},()=>({
  x:Math.random(),y:Math.random(),depth:.25+Math.random()*.75,phase:Math.random()*6.28
@@ -80,19 +83,6 @@ $('.hero').addEventListener('pointermove',e=>{
 });
 $('.hero').addEventListener('pointerleave',()=>{aimX=aimY=0});
 let playing=false,frame=0,last=0,time=0;
-const fog=document.createElement('canvas');
-fog.width=900;
-fog.height=320;
-const brush=fog.getContext('2d');
-// Soft, overlapping pockets of mist, rendered once and moved at different depths.
-for(let i=0;i<320;i++){
- const x=100+Math.random()*700,y=100+Math.random()*120,r=12+Math.random()*86;
- const cloud=brush.createRadialGradient(x,y,0,x,y,r);
- cloud.addColorStop(0,'rgba(201,226,240,.12)');
- cloud.addColorStop(1,'rgba(201,226,240,0)');
- brush.fillStyle=cloud;
- brush.fillRect(x-r,y-r,r*2,r*2);
-}
 function build(){
  view.width=Math.min(view.clientWidth,1400);
  view.height=Math.min(view.clientHeight,960);
@@ -128,12 +118,8 @@ function draw(){
  glow(X(.31)*width/w,Y(.22)*height/h,ih*.54,'rgba(200,229,255,.55)');
  ctx.restore();
 
- for(let i=0;i<3;i++){
-   ctx.globalAlpha=.48-i*.065;
-   const x=-.34+.32*Math.sin(t*(.14+i*.036)+i*3)+panX*.06;
-   const y=.035+i*.21+.045*Math.cos(t*.21+i);
-   ctx.drawImage(fog,w*x,h*y,w*1.6,h*.46);
- }
+ mist.style.transform='translate3d('+18*Math.sin(t*.16)+'%,'+3*Math.sin(t*.23)+'%,0)';
+ haze.style.transform='translate3d('+22*Math.cos(t*.19)+'%,'+4*Math.sin(t*.28)+'%,0)';
  ctx.save();
  ctx.scale(w/width,h/height);
  ctx.globalCompositeOperation='lighter';
@@ -169,22 +155,7 @@ function setPlay(on){
  $('#motion').textContent=on?'Pause motion':'▶ Play animation';
  if(on)frame=requestAnimationFrame(tick);else if(!time)draw()
 }
-const motionKey='cedars-motion';
-function initialMotion(){
- try{
-   const saved=localStorage.getItem(motionKey);
-   if(saved==='on'||saved==='off')return saved==='on';
- }catch{} // Storage may be disabled.
- return !reduce.matches;
-}
-$('#motion').onclick=()=>{
- setPlay(!playing);
- try{localStorage.setItem(motionKey,playing?'on':'off')}catch{}
-};
-reduce.onchange=()=>{
- try{localStorage.removeItem(motionKey)}catch{}
- setPlay(!reduce.matches);
-};
+$('#motion').onclick=()=>setPlay(!playing);
 forest.addEventListener('load',draw);
 let timer;
 addEventListener('resize',()=>{clearTimeout(timer);timer=setTimeout(build,180)});
@@ -198,6 +169,6 @@ function update(){
  const active=links.filter(a=>$(a.hash).getBoundingClientRect().top<innerHeight*.45).pop()||links[0];
  links.forEach(a=>a===active?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current'))
 }
-addEventListener('scroll',update,{passive:true});update();build();setPlay(initialMotion());
+addEventListener('scroll',update,{passive:true});update();build();setPlay(true);
 </script>
 </html>
