@@ -11,12 +11,18 @@ body,h1,h2,p{margin:0;font:normal 18px Georgia,serif}
 a,button{color:inherit;text-decoration:none}
 button{background:none;border:0;padding:12px 0;cursor:pointer}
 header,footer,.meta{display:flex;align-items:center;justify-content:space-between;font:14px Arial,sans-serif}
-header{position:fixed;inset:0 0 auto;z-index:5;height:72px;padding:0 6%;background:linear-gradient(#071217bd,transparent)}
-header.solid{background:#0b1419f5;border-bottom:1px solid #ffffff17}
-.brand{font:italic 26px Georgia;letter-spacing:-2px}
+header{justify-content:center;transition:background-color .45s;position:fixed;inset:0 0 auto;z-index:5;height:72px;padding:0 6%;background:linear-gradient(#071217bd,transparent)}
+header.solid{background-color:#0b1419f5;border-bottom:1px solid #ffffff17}
+.brand{position:absolute;left:6%;font:italic 26px Georgia;letter-spacing:-2px}
 nav{display:flex;flex-flow:row nowrap;white-space:nowrap;font-size:clamp(16px,1.55vw,21px);gap:clamp(20px,4vw,60px)}
-nav a{padding:10px 0;color:#f5fafb;text-shadow:0 1px 5px #06141b;border-bottom:1px solid transparent}
-nav a[aria-current],nav a:hover{color:white;border-color:currentColor}
+nav a{position:relative;transition:color .3s;padding:10px 0;color:#f5fafb;text-shadow:0 1px 5px #06141b;border-bottom:1px solid transparent}
+nav a::after{content:"";position:absolute;inset:auto 0 0;height:1px;background:currentColor;transform:scaleX(0);transition:transform .32s ease}
+nav a[aria-current]::after,nav a:hover::after{transform:scaleX(1)}
+#photo figure{margin:32px 0 0}
+#photo img{display:block;width:100%;height:auto}
+figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-top:18px;font-size:clamp(22px,3vw,34px)}
+figcaption small{color:#a0bac5}
+@media(max-width:650px){.brand{display:none}nav{gap:clamp(12px,5vw,29px);font-size:clamp(14px,4vw,18px)}}
 .hero{height:100vh;height:100svh;min-height:440px;position:relative;display:grid;place-items:center;overflow:hidden}
 .forest{object-fit:cover;object-position:55% center}
 @media(max-aspect-ratio:3/4){.forest{object-position:76% center}.title{margin-bottom:20vh}}
@@ -43,10 +49,10 @@ iframe{width:100%;height:clamp(250px,48vw,580px);border:0;display:block;pointer-
 h2{margin-bottom:14px}
 footer{padding:34px 0;color:#b5c8cf;gap:20px;flex-wrap:wrap}
 @media(max-width:650px){#about{display:block}p{margin-top:24px}header,.meta,footer{font-size:13px}.title small,button{font-size:10px}h1{font-size:14vw}}
-@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+html{scroll-behavior:smooth}
 </style>
 <header><a class="brand" href="#home" aria-label="Nicolas Luque">NL</a>
-<nav aria-label="Main"><a href="#home">Home</a><a href="#about">Resume</a><a href="#work">Projects</a></nav></header>
+<nav aria-label="Main"><a href="#home">Home</a><a href="#work">Project</a><a href="#photo">Photo</a><a href="#about">Resume</a></nav></header>
 <main>
 <div class="hero" id="home">
 <img class="forest" src="cedars.png" alt="" fetchpriority="high">
@@ -54,15 +60,18 @@ footer{padding:34px 0;color:#b5c8cf;gap:20px;flex-wrap:wrap}
 <div class="title"><h1>Nicolas <i>Luque</i></h1><small>Creative coding</small></div>
 <div class="meta"><a href="#work">Selected projects &nbsp; ↓</a><button id="motion">Play motion</button></div>
 </div>
+<section id="work"><small>Projects</small>
+<article><a class="preview" href="villa.html" aria-label="Open Villa, an interactive illustration"><iframe title="Villa illustration preview" loading="lazy" scrolling="no" src="villa.html" tabindex="-1" inert></iframe><span>&nearr;</span></a>
+<div><h2><a href="villa.html">Villa &mdash; An ink study</a></h2><small>Creative coding &nbsp; / &nbsp; Illustration &nbsp; / &nbsp; 2026</small></div></article>
+<article style="margin-top:64px"><h2><a href="valley.html">Mist Valley ↗</a></h2><small>Generative landscape &nbsp; / &nbsp; Canvas</small></article></section>
+<section id="photo"><small>Photo</small>
+<figure><a href="cedars.png" aria-label="View Cedars in the Mist at full size"><img src="cedars.png" width="1672" height="941" loading="lazy" alt="A wooden lantern beneath mossy cedars in a misty forest"></a>
+<figcaption>Cedars in the Mist <small>AI-generated image</small></figcaption></figure></section>
 <section id="about"><small>Resume</small>
 <div><p>I&rsquo;m Nicolas. I build small worlds in the browser, from a villa drawn in ink to a valley filled with mist. I like to see how <i>a little movement</i> can change the way a place feels.</p>
 <dl><dt>Focus</dt><dd>Interactive illustration, generative landscapes and motion</dd>
 <dt>Tools</dt><dd>HTML, CSS, JavaScript and Canvas</dd></dl>
 <a href="https://github.com/Nicolas-Luque">GitHub ↗</a></div></section>
-<section id="work"><small>Projects</small>
-<article><a class="preview" href="villa.html" aria-label="Open Villa, an interactive illustration"><iframe title="Villa illustration preview" loading="lazy" scrolling="no" src="villa.html" tabindex="-1" inert></iframe><span>&nearr;</span></a>
-<div><h2><a href="villa.html">Villa &mdash; An ink study</a></h2><small>Creative coding &nbsp; / &nbsp; Illustration &nbsp; / &nbsp; 2026</small></div></article>
-<article style="margin-top:64px"><h2><a href="valley.html">Mist Valley ↗</a></h2><small>Generative landscape &nbsp; / &nbsp; Canvas</small></article></section>
 </main><footer><span>&copy; Nicolas Luque 2026</span><a href="#home">Back to top &uarr;</a></footer>
 <script>
 const $=s=>document.querySelector(s), view=$('canvas'),ctx=view.getContext('2d');
@@ -144,7 +153,7 @@ $('iframe').addEventListener('load',()=>{
 const links=[...document.querySelectorAll('nav a')];
 function update(){
  $('header').classList.toggle('solid',scrollY>45);
- const active=links.filter(a=>$(a.hash).getBoundingClientRect().top<innerHeight*.45).pop()||links[0];
+ const active=scrollY+innerHeight>=document.documentElement.scrollHeight-2 ? links.at(-1) : links.filter(a=>$(a.hash).getBoundingClientRect().top<innerHeight*.45).pop()||links[0];
  links.forEach(a=>a===active?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current'))
 }
 addEventListener('scroll',update,{passive:true});update();build();setPlay(true);
