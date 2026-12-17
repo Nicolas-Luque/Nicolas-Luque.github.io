@@ -66,6 +66,19 @@ footer{padding:34px 0;color:#b5c8cf;gap:20px;flex-wrap:wrap}
 <script>
 const $=s=>document.querySelector(s), view=$('canvas'),ctx=view.getContext('2d');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+const forest=$('.forest');
+const portrait=matchMedia('(max-aspect-ratio:3/4)');
+const motes=Array.from({length:58},()=>({
+ x:Math.random(),y:Math.random(),depth:.25+Math.random()*.75,phase:Math.random()*6.28
+}));
+let aimX=0,aimY=0,panX=0,panY=0;
+$('.hero').addEventListener('pointermove',e=>{
+ if(e.pointerType==='mouse'){
+   aimX=.5-e.clientX/innerWidth;
+   aimY=.5-e.clientY/view.clientHeight;
+ }
+});
+$('.hero').addEventListener('pointerleave',()=>{aimX=aimY=0});
 let playing=false,frame=0,last=0,time=0;
 const fog=document.createElement('canvas');
 fog.width=900;
@@ -85,15 +98,63 @@ function build(){
  view.height=Math.min(view.clientHeight,960);
  draw();
 }
+function glow(x,y,r,color){
+ const g=ctx.createRadialGradient(x,y,0,x,y,r);
+ g.addColorStop(0,color);
+ g.addColorStop(1,'transparent');
+ ctx.fillStyle=g;
+ ctx.fillRect(x-r,y-r,2*r,2*r);
+}
 function draw(){
- const w=view.width,h=view.height;
+ const w=view.width,h=view.height,t=time;
  ctx.clearRect(0,0,w,h);
+ panX+=(aimX-panX)*.045;
+ panY+=(aimY-panY)*.045;
+ const dx=.009*Math.sin(t*.15)+panX*.018;
+ const dy=.006*Math.sin(t*.21)+panY*.014;
+ const zoom=1.05+.014*Math.sin(t*.13);
+ forest.style.transform='translate('+dx*100+'%,'+dy*100+'%) scale('+zoom+')';
+
+ // Track the lantern and canopy opening through the responsive cover crop.
+ const width=view.clientWidth,height=view.clientHeight;
+ const ratio=(forest.naturalWidth||1672)/(forest.naturalHeight||936);
+ const iw=Math.max(width,height*ratio),ih=iw/ratio;
+ const X=u=>w*(.5+dx+zoom*((u*iw+(width-iw)*(portrait.matches ? .68 : .55))/width-.5));
+ const Y=v=>h*(.5+dy+zoom*(v-.5)*ih/height);
+ ctx.save();
+ ctx.scale(w/width,h/height);
+ const light=.5+.24*Math.sin(t*.44)+.12*Math.sin(t*.81);
+ ctx.globalAlpha=light;
+ glow(X(.31)*width/w,Y(.22)*height/h,ih*.54,'rgba(200,229,255,.55)');
+ ctx.restore();
+
  for(let i=0;i<3;i++){
-   ctx.globalAlpha=.32-i*.055;
-   const x=-.34+.31*Math.sin(time*(.09+i*.03)+i*3);
-   const y=.04+i*.2+.04*Math.cos(time*.16+i);
+   ctx.globalAlpha=.48-i*.065;
+   const x=-.34+.32*Math.sin(t*(.14+i*.036)+i*3)+panX*.06;
+   const y=.035+i*.21+.045*Math.cos(t*.21+i);
    ctx.drawImage(fog,w*x,h*y,w*1.6,h*.46);
  }
+ ctx.save();
+ ctx.scale(w/width,h/height);
+ ctx.globalCompositeOperation='lighter';
+ const lx=X(.782)*width/w,ly=Y(.683)*height/h;
+ ctx.globalAlpha=.65+.06*Math.sin(t*3)+.04*Math.sin(t*5.7);
+ glow(lx,ly,ih*.083,'rgba(255,154,65,.4)');
+ glow(lx,ly,ih*.029,'rgba(255,177,76,.85)');
+ glow(lx,ly,ih*.009,'#ffe7ae');
+
+ // Different speeds and focus distances give the airborne dust depth.
+ for(const p of motes){
+   const d=p.depth;
+   const x=((p.x+t*.009*d)%1)*width+17*Math.sin(t*.55+p.phase)+panX*45*d;
+   const v=(p.y+1-(t*.016*d)%1)%1;
+   const y=v*height+9*Math.sin(t*.7+p.phase)+panY*35*d;
+   ctx.globalAlpha=(.32+.25*Math.sin(t*1.4+p.phase))*d*Math.sin(Math.PI*v);
+   glow(x,y,5*d,'#fff2c4');
+   glow(x,y,1.9*d,'#fffce2');
+ }
+ ctx.restore();
+ ctx.globalAlpha=1;
 }
 function tick(t){
  if(!playing)return;
@@ -106,10 +167,11 @@ function setPlay(on){
  playing=on;cancelAnimationFrame(frame);
  $('#motion').setAttribute('aria-pressed',String(on));
  $('#motion').textContent=on?'Pause motion':'Play motion';
- if(on)frame=requestAnimationFrame(tick);else draw()
+ if(on)frame=requestAnimationFrame(tick);else if(!time)draw()
 }
 $('#motion').onclick=()=>setPlay(!playing);
 reduce.onchange=()=>setPlay(!reduce.matches);
+forest.addEventListener('load',draw);
 let timer;
 addEventListener('resize',()=>{clearTimeout(timer);timer=setTimeout(build,180)});
 $('iframe').addEventListener('load',()=>{
