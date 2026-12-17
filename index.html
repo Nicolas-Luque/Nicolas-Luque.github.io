@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nicolas Luque � Personal Portfolio</title>
+<meta name="description" content="A personal portfolio of projects and studies by Nicolas Luque.">
+<style>
+:root{--ink:#193f33;--paper:#f8f4e9;--gold:#927339;--line:#bfb69b}
+*{box-sizing:border-box}
+body{margin:auto;width:min(90%,1320px);background:var(--paper);color:var(--ink);font:20px/1.55 Georgia,'Times New Roman',serif}
+a{color:inherit;text-decoration:none}
+a:hover{color:var(--gold)}
+header,footer,nav,.row{display:flex;align-items:center;justify-content:space-between}
+header,footer{padding:22px 0;border-bottom:1px solid var(--line)}
+nav{gap:4vw}
+nav,small,.link,footer,summary span{font:11px/1.5 Arial,sans-serif;letter-spacing:.19em;text-transform:uppercase}
+.seal{display:grid;place-items:center;width:52px;height:60px;border:1px solid var(--gold);outline:1px solid var(--gold);outline-offset:3px;border-radius:50%;font:italic 29px Georgia;letter-spacing:-6px;padding-right:7px}
+.seal i{transform:translateY(3px)}
+.hero{text-align:center;padding:58px 0 0}
+small{color:#785b28}
+h1,h2,h3,p{margin:0;font-weight:400}
+h1{font-size:clamp(54px,10vw,148px);letter-spacing:-.063em;line-height:1.13;margin:10px 0}
+h1 i{font-weight:400}
+.hero p{font-size:clamp(18px,2vw,26px);font-style:italic}
+canvas{display:block;width:100%;margin:12px auto 0}
+section{padding:65px 4%;border-top:1px solid var(--line);display:grid;grid-template-columns:37% 1fr;gap:3%}
+h2{font-size:clamp(36px,4.2vw,66px);letter-spacing:-.05em;line-height:1.1;margin-top:12px}
+section p{max-width:620px;font-size:clamp(21px,2vw,30px);line-height:1.45}
+.link{display:inline-block;border-bottom:1px solid var(--gold);padding:8px 0;margin-top:20px}
+summary{cursor:pointer;list-style:none;padding:17px 0;display:flex;align-items:center;justify-content:space-between;font-size:28px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'+';color:var(--gold)}
+details[open] summary:after{content:'-'}
+details{border-bottom:1px solid var(--line)}
+details p{font-size:19px;padding-bottom:24px}
+footer{border-top:3px double var(--line);border-bottom:none;padding:32px 0}
+@media(max-width:720px){
+nav,footer{font-size:10px;letter-spacing:.1em}
+.seal{width:39px;height:46px;font-size:23px}
+section{grid-template-columns:1fr;gap:24px;padding:38px 0}
+.hero{padding-top:46px;overflow:hidden}
+canvas{width:165%;margin-left:-32.5%}
+h1{font-size:14.5vw}
+summary{font-size:24px}
+}
+</style>
+<header id="top"><a href="#top" class="seal" aria-label="Nicolas Luque home"><i>NL</i></a>
+<nav><a href="#about">About</a><a href="#work">Projects</a><a href="https://github.com/Nicolas-Luque">GitHub ?</a></nav></header>
+<main>
+<div class="hero">
+<small>Personal portfolio &nbsp; ? &nbsp; MMXXVI</small>
+<h1>Nicolas <i>Luque</i></h1>
+<p>Selected work and personal studies</p>
+<canvas width="2880" height="760" role="img" aria-label="Pen and ink landscape of an Italian villa, cypress trees and distant hills"></canvas>
+</div>
+<section id="about"><div><small>I &nbsp; / &nbsp; Introduction</small><h2>About me</h2></div>
+<div><p>I'm Nicolas. I use this space to share the things I make, the questions behind them and what I learn along the way.</p>
+<a class="link" href="#work">Explore the collection </a></div></section>
+<section id="work"><div><small>II &nbsp; / &nbsp; Collection</small><h2>Projects</h2></div>
+<div>
+<!-- Duplicate this details block for each new project. Replace the title, description and link. -->
+<details><summary>Personal portfolio</summary>
+<p>A study in typography and illustration. The landscape above is drawn in the browser, line by line, from a set of simple geometric shapes.<br><a class="link" href="#top">View illustration </a></p></details>
+</div></section>
+</main>
+<footer><span>c Nicolas Luque</span><a href="#top">Back to top </a></footer>
+<script>
+// Original pen drawing in a 1440 by 380 coordinate system.
+const c=document.querySelector('canvas').getContext('2d');
+c.scale(2,2);
+const paper='#f8f4e9',ink='#193f33';
+let seed=72;
+function rand(){seed=seed*16807%2147483647;return seed/2147483647}
+function line(x,y,a,b,w=.7){
+ c.lineWidth=w;c.beginPath();c.moveTo(x,y);c.lineTo(a,b);c.stroke()
+}
+function box(x,y,w,h,color=paper){
+ c.fillStyle=color;c.fillRect(x,y,w,h);c.lineWidth=1;c.strokeRect(x,y,w,h)
+}
+function triangle(x,y,w,h){
+ c.beginPath();c.moveTo(x-w,y);c.lineTo(x,y-h);c.lineTo(x+w,y);c.closePath();c.fillStyle=paper;c.fill();c.stroke()
+}
+c.strokeStyle=ink;
+for(let j=0;j<5;j++){
+ c.globalAlpha=.22+j*.1;
+ for(let x=0;x<1440;x+=2){
+ let y=193+j*29+23*Math.sin(x/115+j*3)+9*Math.sin(x/47+j)+3*Math.sin(x/13)+rand()*3;
+ line(x,y,x+2,y,1);line(x,y,x-9,y+8+rand()*12,.45)
+ }}
+c.globalAlpha=1;
+function tree(x,y,h){
+ line(x,y,x,y-h,1.8);
+ for(let i=0;i<h*5;i++){
+ let t=rand(),r=h*.066*Math.pow(Math.sin(t*3.14),.54)*(1-.4*t);
+ let a=x+(rand()*2-1)*r,b=y-h*(.07+.9*t);
+ line(a,b,a+(x-a)*rand()-1,b-3-rand()*8,.35+rand()*.95)
+ }}
+for(let i=0;i<110;i++)tree(rand()*1440,310+rand()*12,12+rand()*40);
+for(let s of [-1,1]){
+ for(let [d,h] of [[225,170],[255,135],[325,225],[359,186],[392,130],[531,91]])tree(720+s*d,320,h+rand()*30)
+}
+box(535,215,370,102);
+for(let x=535;x<905;x+=3)line(x,215,x+8,205,.6);
+box(529,211,382,6);
+box(622,162,196,155);
+box(616,155,208,8);
+triangle(720,155,109,54);triangle(720,150,87,42);
+c.beginPath();c.arc(720,134,9,0,Math.PI*2);c.stroke();
+for(let x of [549,578,607,640,675,710,745,780,822,851,880]){
+ for(let y of [232,273]){
+ box(x,y,13,24,ink);c.strokeStyle=paper;line(x+6,y,x+6,y+24);line(x,y+9,x+13,y+9);c.strokeStyle=ink;box(x-2,y+24,17,2)
+ }}
+for(let x=640;x<810;x+=35)box(x,177,13,21,ink);
+box(617,205,206,7);
+box(703,264,34,53,ink);
+for(let x of [625,661,696,732,767,803]){
+ box(x,217,10,95);box(x-3,212,16,6);box(x-3,309,16,8);
+ for(let i=1;i<5;i++)line(x+i,218,x+i,309,.6)
+}
+for(let i=0;i<6;i++)box(615-i*4,317+i*4,210+i*8,4);
+for(let i=0;i<2600;i++){
+ let x=rand()*1440,y=318+rand()*60;
+ if(Math.abs(x-720)<110+(y-318)*1.6)continue;
+ line(x,y,x+rand()*15,y-rand()*2,.3+rand()*.6)
+}
+for(let s of [-1,1])for(let i=0;i<12;i++)line(720+s*(124+i),341,720+s*(190+i*3),380,.45)
+</script>
+</html>
+
