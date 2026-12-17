@@ -82,6 +82,58 @@ figure.enter,.project-link.enter{animation:unveil 1.05s cubic-bezier(.2,.72,.2,1
 @media(max-width:480px){.title small{letter-spacing:.15em}}
 </style>
 <link rel="stylesheet" href="projects.css">
+<style>
+html{scroll-padding-top:0}
+.pages section{width:100%;border:0;min-height:100svh;padding:clamp(124px,17vh,180px) 6vw 10vh}
+header.solid{background:linear-gradient(#081218f0,transparent)}
+header.paper{background:linear-gradient(#f5f4edfa,#f5f4edf0 70%,transparent);color:#132831}
+header.paper nav a{color:inherit;text-shadow:none}
+header.paper nav a:after{background:#355d55}
+#work{background:linear-gradient(155deg,#e1efda,#f5f4ed 38%);color:#142c2d;display:grid;grid-template-columns:34% 1fr;gap:0 6%;align-content:center}
+#work>small{color:inherit;grid-column:1/-1;font-size:clamp(52px,7vw,114px);margin-bottom:5vh}
+.picker{align-self:center}
+.picker button{display:flex;align-items:baseline;gap:15px;width:100%;border-top:1px solid #142c2d44;text-align:left;font:500 clamp(20px,2.1vw,38px)/1.14 Arial;letter-spacing:-.04em;text-transform:none;color:#546765;padding:clamp(16px,2.5vw,36px) 0;transition:color .3s}
+.picker button:hover,.picker button[aria-pressed=true]{color:#102d27;text-decoration:none}
+.picker button[aria-pressed=true]::after{content:'→';margin-left:auto}
+.picker em{font:12px monospace;letter-spacing:0}
+#work article+article{margin:0}
+#work article[hidden]{display:none}
+#work .art{aspect-ratio:1.55;color:white}
+#work .project-copy{padding:18px 0;gap:8px}
+#work .project-copy h2{font:500 17px Arial;letter-spacing:0}
+#work .project-copy small{color:#365650}
+#work .project-link:hover{color:#285d56;text-decoration:none}
+#photo{position:relative;isolation:isolate;display:flex;align-items:end;overflow:hidden;padding:0}
+#photo>small{position:absolute;top:17%;left:6%;font:12px Arial;letter-spacing:.22em;text-transform:uppercase;z-index:1}
+#photo figure{margin:0;width:100%}
+#photo img{position:absolute;inset:0;height:100%;object-fit:cover;object-position:70% 50%;z-index:-1}
+#photo figure a{position:absolute;inset:0;background:linear-gradient(#05121c66,transparent 42%,#041016d9)}
+#photo figcaption{position:relative;pointer-events:none;padding:0 6% 8vh;font:italic clamp(40px,7vw,112px)/1.05 Georgia;letter-spacing:-.055em}
+#photo figcaption small{color:white;letter-spacing:.14em}
+#about{background:#f5f4ed;color:#242b33;align-content:center;grid-template-columns:32% 1fr;gap:8%}
+#about h2{font:italic clamp(46px,6vw,100px) Georgia;letter-spacing:-.06em}
+#about p{font-size:clamp(28px,3vw,52px)}
+#about dt{color:#52605b}
+#about dd{color:#20292e}
+.downloads{margin-top:42px}
+.downloads a{display:flex;justify-content:space-between;font:18px Arial;padding:16px 0;border-bottom:1px solid #20292e40}
+#about a:hover{color:#315d57}
+.downloads a span{font-size:14px}
+#contact{min-height:100svh;text-align:center;display:grid;grid-template-columns:1fr;background:radial-gradient(ellipse at 50% 85%,#244050,transparent 64%),#07121b}
+#contact>small{font:12px Arial;text-transform:uppercase;letter-spacing:.25em}
+#contact p{font-size:clamp(48px,10vw,164px);letter-spacing:-.06em}
+#contact .socials{justify-content:center}
+@media(max-width:760px){
+ #work,#about{display:block}
+ #work>small{margin-bottom:22px}
+ .picker{margin-bottom:22px}
+ .picker button{padding:13px 0;font-size:19px}
+ #work .project-copy small{font-size:9px}
+ #work .project-copy{grid-template-columns:1fr auto}
+ #about p{margin-top:48px}
+ #photo figcaption{flex-direction:column}
+}
+</style>
 <header><a class="brand" href="#home" aria-label="Nicolas Luque">NL</a>
 <nav aria-label="Main"><a href="#home">Home</a><a href="#work">Project</a><a href="#photo">Photo</a><a href="#about">Resume</a><a href="#contact">Contact</a></nav></header>
 <div id="curtain" aria-hidden="true"></div>
@@ -93,20 +145,22 @@ figure.enter,.project-link.enter{animation:unveil 1.05s cubic-bezier(.2,.72,.2,1
 <div class="meta"><a href="#work">Selected projects &nbsp; ↓</a><button id="motion">Play motion</button></div>
 </div>
 <div class="pages"><section id="work"><small>Projects</small>
-<article><a class="project-link" href="japanese.html"><div class="art japanese" aria-hidden="true"><span lang="ja">日本語の勉強</span></div><div class="project-copy"><small>Language learning · JLPT N1</small><small class="status">01 &nbsp; / &nbsp; In progress</small><h2>Japanese Learning Workflow</h2><b aria-hidden="true">↗</b></div></a></article>
-<article><a class="project-link" href="workout.html"><div class="art workout" aria-hidden="true"><div class="phone"><em>● &nbsp; 24:38</em><strong>Upper body</strong>Bench press<strong>3 sets</strong><span>1 &nbsp; 60 kg × 8 <em>✓</em></span><span>2 &nbsp; 60 kg × 8 <em>✓</em></span><span>3 &nbsp; 60 kg × 8 <em>✓</em></span><span>Rest timer <em>01:30</em></span></div></div><div class="project-copy"><small>Swift · SwiftUI</small><small class="status">02 &nbsp; / &nbsp; In progress</small><h2>iOS Workout Tracker</h2><b aria-hidden="true">↗</b></div></a></article>
-<article><a class="project-link" href="network.html"><div class="art network" aria-hidden="true"><svg viewBox="0 0 900 390" fill="none"><g stroke="#86bdd5" opacity=".22"><ellipse cx="450" cy="440" rx="62" ry="350"/><path d="M0 160 Q450 20 900 160"/><ellipse cx="450" cy="440" rx="119" ry="350"/><path d="M0 188 Q450 44 900 188"/><ellipse cx="450" cy="440" rx="176" ry="350"/><path d="M0 216 Q450 68 900 216"/><ellipse cx="450" cy="440" rx="233" ry="350"/><path d="M0 244 Q450 92 900 244"/><ellipse cx="450" cy="440" rx="290" ry="350"/><path d="M0 272 Q450 116 900 272"/><ellipse cx="450" cy="440" rx="347" ry="350"/><path d="M0 300 Q450 140 900 300"/><ellipse cx="450" cy="440" rx="404" ry="350"/><path d="M0 328 Q450 164 900 328"/><ellipse cx="450" cy="440" rx="461" ry="350"/><path d="M0 356 Q450 188 900 356"/><ellipse cx="450" cy="440" rx="518" ry="350"/><path d="M0 384 Q450 212 900 384"/><ellipse cx="450" cy="440" rx="575" ry="350"/><path d="M0 412 Q450 236 900 412"/><ellipse cx="450" cy="440" rx="632" ry="350"/><path d="M0 440 Q450 260 900 440"/></g><path d="M170 226 Q425 4 730 241" stroke="#ffda91" stroke-width="2" stroke-dasharray="6 6"/><g fill="#fff1c8" font-family="Arial" font-size="24" text-anchor="middle"><circle cx="170" cy="226" r="22" opacity=".15"/><circle cx="170" cy="226" r="7"/><text x="170" y="280">Paris</text><circle cx="730" cy="241" r="22" opacity=".15"/><circle cx="730" cy="241" r="7"/><text x="730" y="295">Tokyo</text><text x="450" y="100" font-size="16" letter-spacing="4">VPN</text></g></svg></div><div class="project-copy"><small>Cisco · Networking</small><small class="status">03 &nbsp; / &nbsp; In progress</small><h2>Paris–Tokyo Enterprise Network</h2><b aria-hidden="true">↗</b></div></a></article>
+<div class="picker" role="group" aria-label="Choose a project" hidden><button aria-controls="project0"><em>01</em>Japanese Learning Workflow</button><button aria-controls="project1"><em>02</em>iOS Workout Tracker</button><button aria-controls="project2"><em>03</em>Paris–Tokyo Enterprise Network</button></div>
+<article id="project0"><a class="project-link" href="japanese.html"><div class="art japanese" aria-hidden="true"><span lang="ja">日本語の勉強</span></div><div class="project-copy"><small>Language learning · JLPT N1</small><small class="status">01 &nbsp; / &nbsp; In progress</small><h2>Japanese Learning Workflow</h2><b aria-hidden="true">↗</b></div></a></article>
+<article id="project1"><a class="project-link" href="workout.html"><div class="art workout" aria-hidden="true"><div class="phone"><em>● &nbsp; 24:38</em><strong>Upper body</strong>Bench press<strong>3 sets</strong><span>1 &nbsp; 60 kg × 8 <em>✓</em></span><span>2 &nbsp; 60 kg × 8 <em>✓</em></span><span>3 &nbsp; 60 kg × 8 <em>✓</em></span><span>Rest timer <em>01:30</em></span></div></div><div class="project-copy"><small>Swift · SwiftUI</small><small class="status">02 &nbsp; / &nbsp; In progress</small><h2>iOS Workout Tracker</h2><b aria-hidden="true">↗</b></div></a></article>
+<article id="project2"><a class="project-link" href="network.html"><div class="art network" aria-hidden="true"><svg viewBox="0 0 900 390" fill="none"><g stroke="#86bdd5" opacity=".22"><ellipse cx="450" cy="440" rx="62" ry="350"/><path d="M0 160 Q450 20 900 160"/><ellipse cx="450" cy="440" rx="119" ry="350"/><path d="M0 188 Q450 44 900 188"/><ellipse cx="450" cy="440" rx="176" ry="350"/><path d="M0 216 Q450 68 900 216"/><ellipse cx="450" cy="440" rx="233" ry="350"/><path d="M0 244 Q450 92 900 244"/><ellipse cx="450" cy="440" rx="290" ry="350"/><path d="M0 272 Q450 116 900 272"/><ellipse cx="450" cy="440" rx="347" ry="350"/><path d="M0 300 Q450 140 900 300"/><ellipse cx="450" cy="440" rx="404" ry="350"/><path d="M0 328 Q450 164 900 328"/><ellipse cx="450" cy="440" rx="461" ry="350"/><path d="M0 356 Q450 188 900 356"/><ellipse cx="450" cy="440" rx="518" ry="350"/><path d="M0 384 Q450 212 900 384"/><ellipse cx="450" cy="440" rx="575" ry="350"/><path d="M0 412 Q450 236 900 412"/><ellipse cx="450" cy="440" rx="632" ry="350"/><path d="M0 440 Q450 260 900 440"/></g><path d="M170 226 Q425 4 730 241" stroke="#ffda91" stroke-width="2" stroke-dasharray="6 6"/><g fill="#fff1c8" font-family="Arial" font-size="24" text-anchor="middle"><circle cx="170" cy="226" r="22" opacity=".15"/><circle cx="170" cy="226" r="7"/><text x="170" y="280">Paris</text><circle cx="730" cy="241" r="22" opacity=".15"/><circle cx="730" cy="241" r="7"/><text x="730" y="295">Tokyo</text><text x="450" y="100" font-size="16" letter-spacing="4">VPN</text></g></svg></div><div class="project-copy"><small>Cisco · Networking</small><small class="status">03 &nbsp; / &nbsp; In progress</small><h2>Paris–Tokyo Enterprise Network</h2><b aria-hidden="true">↗</b></div></a></article>
 </section>
 <section id="photo"><small>Photo</small>
 <figure><a href="cedars.png" aria-label="View Cedars in the Mist at full size"><img src="cedars.png" width="1672" height="941" loading="lazy" alt="A wooden lantern beneath mossy cedars in a misty forest"></a>
 <figcaption>Cedars in the Mist <small>AI-generated image</small></figcaption></figure></section>
-<section id="about"><small>Resume</small>
+<section id="about"><aside><h2>Resume</h2>
+<div class="downloads"><small>Download résumé</small><a href="Nicolas-Luque-Resume.pdf" download>English <span>PDF ↓</span></a><a href="Nicolas-Luque-FR.pdf" download>Français <span>PDF ↓</span></a><a href="Nicolas-Luque-JP.pdf" download>日本語 <span>PDF ↓</span></a></div></aside>
 <div><p>I work across French, English and Japanese. In Tokyo, I welcomed guests at La Tour d’Argent and translated menus from French and Japanese into English.</p>
 <dl><dt>Education</dt><dd>Applied Foreign Languages, Grenoble Alpes University<br>Exchange program, The University of Tokyo</dd>
 <dt>Languages</dt><dd>French · Native<br>English · TOEIC 985 / TOEFL iBT 104<br>Japanese · JLPT N1</dd>
 <dt>Networking</dt><dd>Cisco Certified Network Associate (CCNA)</dd></dl>
-<div class="socials"><a class="contact-link" href="Nicolas-Luque-Resume.pdf" target="_blank" rel="noopener">View resume (PDF) ↗</a>
-<a class="contact-link" href="Nicolas-Luque-Resume.pdf" download>Download resume ↓</a></div>
+<div class="socials"><a class="contact-link" href="Nicolas-Luque-Resume.pdf" target="_blank" rel="noopener">View English résumé ↗</a>
+</div>
 </div></section>
 <section id="contact"><small>Contact</small>
 <div><p>Let’s get in <i>touch.</i></p>
@@ -187,6 +241,18 @@ $('#motion').onclick=()=>setPlay(!playing);
 forest.addEventListener('load',build);
 let timer;
 addEventListener('resize',()=>{clearTimeout(timer);timer=setTimeout(build,180)});
+const picks=[...document.querySelectorAll('.picker button')];
+function chooseProject(current){
+ picks.forEach((button,index)=>{
+   const panel=document.getElementById(button.getAttribute('aria-controls'));
+   panel.hidden=index!==current;
+   button.setAttribute('aria-pressed',String(index===current));
+   if(!panel.hidden)panel.querySelector('a').classList.add('enter');
+ });
+}
+picks.forEach((button,index)=>button.onclick=()=>chooseProject(index));
+$('.picker').hidden=false;
+chooseProject(0);
 const links=[...document.querySelectorAll('nav a')];
 const intro=$('.title'),hero=$('#home');
 const reveals=new IntersectionObserver(entries=>{
@@ -197,7 +263,7 @@ const reveals=new IntersectionObserver(entries=>{
    }
  }
 },{rootMargin:'0px 0px -3% 0px'});
-document.querySelectorAll('section>small,.project-link,figure,#about>div,#contact>div').forEach(el=>reveals.observe(el));
+document.querySelectorAll('section>small,#photo figcaption,.picker,#about>div,#contact>div').forEach(el=>reveals.observe(el));
 
 // Ease wheel steps using the native document scroll position.
 let glide=0,goal=0,mode='';
@@ -261,7 +327,7 @@ document.querySelectorAll('a[href^="#"]').forEach(link=>link.addEventListener('c
    if(wipe!==cover)return;
    stopGlide();
    if(location.hash!==link.hash)history.pushState(null,'',link.hash);
-   moveToY(target===hero?0:limit(scrollY+target.getBoundingClientRect().top-104));
+   moveToY(target===hero?0:limit(scrollY+target.getBoundingClientRect().top));
    update();
    target.tabIndex=-1;
    target.focus({preventScroll:true});
@@ -280,7 +346,12 @@ function update(){
  intro.style.translate='0 '+(-progress*95)+'px';
  hero.style.opacity=1-progress;
  hero.style.pointerEvents=progress>.98?'none':'';
- $('header').classList.toggle('solid',scrollY>110);
+ const head=$('header');
+ head.classList.toggle('solid',scrollY>110);
+ head.classList.toggle('paper',['#work','#about'].some(id=>{
+   const rect=$(id).getBoundingClientRect();
+   return rect.top<=55&&rect.bottom>55;
+ }));
  const active=scrollY+innerHeight>=document.documentElement.scrollHeight-2 ? links.at(-1) : links.filter(a=>$(a.hash).getBoundingClientRect().top<innerHeight*.45).pop()||links[0];
  links.forEach(a=>a===active?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current'))
 }
