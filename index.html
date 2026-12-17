@@ -73,6 +73,7 @@ figure.enter,.preview.enter{animation:unveil 1.05s cubic-bezier(.2,.72,.2,1) bac
 @media(prefers-reduced-motion:reduce){.title h1,.title small,.enter,figure.enter,.preview.enter{animation:none}}
 #contact{display:grid;grid-template-columns:36% 1fr;min-height:calc(100svh - 194px);align-content:center}
 #contact>small{font-size:clamp(36px,5vw,70px)}
+.socials{display:flex;flex-wrap:wrap;gap:0 36px}
 .contact-link{display:inline-flex;align-items:center;gap:24px;padding:14px 0;margin-top:22px;border-bottom:1px solid #ffdd9c80;font:16px Arial;color:#ffebc6}
 .contact-link span{transition:transform .35s}
 .contact-link:hover span{transform:translate(3px,-3px)}
@@ -107,7 +108,8 @@ figure.enter,.preview.enter{animation:unveil 1.05s cubic-bezier(.2,.72,.2,1) bac
 </div></section>
 <section id="contact"><small>Contact</small>
 <div><p>Let’s get in <i>touch.</i></p>
-<a class="contact-link" href="https://github.com/Nicolas-Luque">GitHub · Nicolas-Luque <span aria-hidden="true">↗</span></a>
+<div class="socials"><a class="contact-link" href="https://www.linkedin.com/in/nicolas-luque-55a693150/">LinkedIn <span aria-hidden="true">↗</span></a>
+<a class="contact-link" href="https://github.com/Nicolas-Luque">GitHub <span aria-hidden="true">↗</span></a></div>
 </div></section>
 </div></main><footer><span>&copy; Nicolas Luque 2026</span><a href="#home">Back to top &uarr;</a></footer>
 <script>
