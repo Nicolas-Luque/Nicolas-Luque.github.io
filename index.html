@@ -50,26 +50,11 @@ h2{margin-bottom:14px}
 footer{padding:34px 0;color:#b5c8cf;gap:20px;flex-wrap:wrap}
 @media(max-width:650px){#about{display:block}p{margin-top:24px}header,.meta,footer{font-size:13px}.title small,button{font-size:10px}h1{font-size:14vw}}
 html{scroll-behavior:auto}
-header{view-transition-name:menu}
-::view-transition-group(menu){z-index:5;animation-duration:.65s}
-::view-transition-group(root){animation:none}
-::view-transition-old(root),::view-transition-new(root){mix-blend-mode:normal}
-::view-transition-old(root){animation:depart .65s ease both}
-::view-transition-new(root){overflow:hidden;animation:arrive .82s cubic-bezier(.68,.02,.16,1) both}
-@keyframes depart{to{filter:blur(8px) brightness(.46);transform:scale(1.035)}}
-@keyframes arrive{
- from{transform:translate(5%,112%) rotate(6deg);border-radius:24px}
- 65%{border-radius:14px}
- to{transform:translate(0,0) rotate(0);border-radius:0}
-}
 main [tabindex="-1"]:focus{outline:none}
-@media(prefers-reduced-motion:reduce){
- ::view-transition-old(root){animation:outgoing .16s linear both}
- ::view-transition-new(root){animation:incoming .22s linear both}
- ::view-transition-group(menu){animation-duration:.18s}
+#curtain{
+ position:fixed;inset:0;z-index:4;pointer-events:none;opacity:0;
+ background:radial-gradient(ellipse at 48% 58%,#182c3a,#09131c 72%);
 }
-@keyframes outgoing{to{opacity:0}}
-@keyframes incoming{from{opacity:0}}
 #home{position:sticky;top:0}
 .pages{position:relative;background:linear-gradient(#17252e,#0b1419 38vh);box-shadow:0 -16px 70px #030b1238}
 section>small{display:block;font:500 clamp(36px,6vw,90px)/1 Arial,sans-serif;letter-spacing:-.06em;text-transform:none;color:#ebf1f3;margin-bottom:32px}
@@ -89,6 +74,7 @@ figure.enter,.preview.enter{animation:unveil 1.05s cubic-bezier(.2,.72,.2,1) bac
 </style>
 <header><a class="brand" href="#home" aria-label="Nicolas Luque">NL</a>
 <nav aria-label="Main"><a href="#home">Home</a><a href="#work">Project</a><a href="#photo">Photo</a><a href="#about">Resume</a></nav></header>
+<div id="curtain" aria-hidden="true"></div>
 <main>
 <div class="hero" id="home">
 <img class="forest" src="cedars.png" alt="" fetchpriority="high">
@@ -229,37 +215,49 @@ function easeWheel(event){
 }
 addEventListener('wheel',easeWheel,{passive:false});
 for(const event of ['pointerdown','touchstart','keydown','popstate','resize'])addEventListener(event,stopGlide,{passive:true});
-let transition=null,visit=0;
-addEventListener('popstate',()=>{visit++;transition?.skipTransition()});
+// Cover the viewport before changing position. The header stays above the curtain.
+const curtain=$('#curtain');
+let wipe=null;
+function cancelWipe(){
+ wipe?.cancel();
+ wipe=null;
+}
+addEventListener('popstate',cancelWipe);
 document.querySelectorAll('a[href^="#"]').forEach(link=>link.addEventListener('click',event=>{
  if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey||event.button)return;
  const target=$(link.hash);
  if(!target)return;
- event.preventDefault();stopGlide();
- const id=++visit;
- transition?.skipTransition();
- const open=()=>{
-   if(id!==visit)return;
+ event.preventDefault();
+ stopGlide();
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const current=getComputedStyle(curtain);
+ const start={opacity:current.opacity,clipPath:current.clipPath};
+ cancelWipe();
+ const full='polygon(0 0,100% 0,100% 100%,0 100%)';
+ const lower='polygon(0 100%,100% 100%,100% 100%,0 100%)';
+ const upper='polygon(0 0,100% 0,100% 0,0 0)';
+ if(start.clipPath==='none')start.clipPath=reduced?full:lower;
+ const covered={opacity:1,clipPath:full};
+ const cover=curtain.animate(reduced?[start,covered]:[
+   start,{opacity:.95,clipPath:'polygon(0 33%,100% 41%,100% 100%,0 100%)',offset:.56},covered
+ ],{duration:reduced?620:730,easing:'cubic-bezier(.38,0,.25,1)',fill:'forwards'});
+ wipe=cover;
+ cover.onfinish=()=>{
+   if(wipe!==cover)return;
    stopGlide();
    if(location.hash!==link.hash)history.pushState(null,'',link.hash);
    moveToY(target===hero?0:limit(scrollY+target.getBoundingClientRect().top-104));
    update();
    target.tabIndex=-1;
    target.focus({preventScroll:true});
+   const reveal=curtain.animate(reduced?[covered,{opacity:0,clipPath:full}]:[
+     covered,{opacity:.98,clipPath:'polygon(0 0,100% 0,100% 70%,0 62%)',offset:.39},
+     {opacity:0,clipPath:upper}
+   ],{duration:reduced?940:1060,easing:'cubic-bezier(.32,0,.19,1)',delay:65,fill:'backwards'});
+   wipe=reveal;
+   cover.cancel();
+   reveal.onfinish=()=>{if(wipe===reveal)wipe=null};
  };
- if(document.startViewTransition){
-   transition=document.startViewTransition(open);
-   transition.finished.finally(()=>{if(id===visit)transition=null});
- }else{
-   const main=$('main');
-   const duration=matchMedia('(prefers-reduced-motion: reduce)').matches?120:260;
-   main.animate([{opacity:1},{opacity:0}],{duration,fill:'forwards'}).onfinish=e=>{
-     e.target.cancel();
-     if(id!==visit)return;
-     open();
-     main.animate([{opacity:0},{opacity:1}],{duration:duration*1.5});
-   };
- }
 }));
 function update(){
  const progress=Math.min(1,Math.max(0,scrollY/hero.offsetHeight));
