@@ -166,11 +166,25 @@ function tick(t){
 function setPlay(on){
  playing=on;cancelAnimationFrame(frame);
  $('#motion').setAttribute('aria-pressed',String(on));
- $('#motion').textContent=on?'Pause motion':'Play motion';
+ $('#motion').textContent=on?'Pause motion':'▶ Play animation';
  if(on)frame=requestAnimationFrame(tick);else if(!time)draw()
 }
-$('#motion').onclick=()=>setPlay(!playing);
-reduce.onchange=()=>setPlay(!reduce.matches);
+const motionKey='cedars-motion';
+function initialMotion(){
+ try{
+   const saved=localStorage.getItem(motionKey);
+   if(saved==='on'||saved==='off')return saved==='on';
+ }catch{} // Storage may be disabled.
+ return !reduce.matches;
+}
+$('#motion').onclick=()=>{
+ setPlay(!playing);
+ try{localStorage.setItem(motionKey,playing?'on':'off')}catch{}
+};
+reduce.onchange=()=>{
+ try{localStorage.removeItem(motionKey)}catch{}
+ setPlay(!reduce.matches);
+};
 forest.addEventListener('load',draw);
 let timer;
 addEventListener('resize',()=>{clearTimeout(timer);timer=setTimeout(build,180)});
@@ -184,6 +198,6 @@ function update(){
  const active=links.filter(a=>$(a.hash).getBoundingClientRect().top<innerHeight*.45).pop()||links[0];
  links.forEach(a=>a===active?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current'))
 }
-addEventListener('scroll',update,{passive:true});update();build();setPlay(!reduce.matches);
+addEventListener('scroll',update,{passive:true});update();build();setPlay(initialMotion());
 </script>
 </html>
